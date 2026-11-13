@@ -9,7 +9,8 @@ const posterAlt = 'Kyra Farms Grand Launch – Sunday 15 November 2026, 10 am on
 ---
 <!--
   Two-slide hero. Slide 1: headline, location, CTAs and form on a plain background.
-  Slide 2: the launch poster, shown whole with no text over it. Slide 2 is active by default.
+  Slide 2: the launch poster, full width with no text over it. Slide 2 is active by default.
+  The hero takes the height of the slide on show.
   Behaviour lives in scripts/hero-slider.ts.
 -->
 <section id="home" class="hero-slider relative isolate text-white" aria-roledescription="carousel" aria-label="Kyra Farms" data-hero-slider>
@@ -56,14 +57,10 @@ const posterAlt = 'Kyra Farms Grand Launch – Sunday 15 November 2026, 10 am on
       </div>
     </div>
 
-    <!-- Slide 2: the poster, whole, no text over it (default) -->
+    <!-- Slide 2: the poster, full width at its own shape, no text over it (default) -->
     <div class="hero-slide hero-slide-poster is-active" role="group" aria-roledescription="slide" aria-label="2 of 2" data-hero-slide>
-      <Picture src={poster} formats={['avif', 'webp']} widths={[640, 960, 1280, 1920]} sizes="100vw" quality={45}
-        alt="" loading="eager" decoding="async" class="poster-backdrop" pictureAttributes={{ class: 'contents' }} />
-      <div class="poster-frame">
-        <Picture src={poster} formats={['avif', 'webp']} widths={[640, 960, 1280, 1920]} sizes="100vw" quality={70}
-          alt={posterAlt} loading="eager" fetchpriority="high" decoding="async" class="poster-img" pictureAttributes={{ class: 'contents' }} />
-      </div>
+      <Picture src={poster} formats={['avif', 'webp']} widths={[640, 960, 1280, 1920]} sizes="100vw" quality={70}
+        alt={posterAlt} loading="eager" fetchpriority="high" decoding="async" class="poster-img" pictureAttributes={{ class: 'block' }} />
     </div>
   </div>
 
@@ -78,52 +75,37 @@ const posterAlt = 'Kyra Farms Grand Launch – Sunday 15 November 2026, 10 am on
 <!-- Global on purpose: the poster <img> is rendered by <Picture>, which component-scoped CSS would not reach. -->
 <style is:global>
   .hero-slider { overflow: hidden; background: #0d2617; }
-  /* Both slides share one grid cell, so the hero is as tall as the taller slide */
-  .hero-stack { display: grid; min-height: 100svh; }
+  /* The active slide is in normal flow, so the hero is exactly as tall as the slide on show.
+     The other slide sits on top of it, faded out, and is clipped by the hero. */
+  .hero-stack { position: relative; }
   .hero-slide {
-    position: relative;
-    grid-area: 1 / 1;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
     opacity: 0;
     visibility: hidden;
     transition: opacity .8s var(--ease-out), visibility 0s linear .8s;
   }
-  .hero-slide.is-active { opacity: 1; visibility: visible; transition: opacity .8s var(--ease-out), visibility 0s; }
+  .hero-slide.is-active { position: relative; opacity: 1; visibility: visible; transition: opacity .8s var(--ease-out), visibility 0s; }
 
   .hero-slide-text {
     display: flex;
     align-items: center;
+    min-height: 100svh;
     background: linear-gradient(135deg, #0d2617 0%, #163f27 60%, #1b4d2e 100%);
   }
 
-  .hero-slide-poster { overflow: hidden; }
-  /* Blurred, dimmed copy fills the space around the poster and behind the header */
-  .poster-backdrop {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: blur(28px) brightness(.55) saturate(1.1);
-    transform: scale(1.15);
-  }
-  /* The poster itself sits below the header and is never cropped */
-  .poster-frame { position: absolute; inset: var(--header-h) 0 0 0; }
-  /* Fitted between the header and the slide controls */
+  /* Poster: below the header, full width, height from the image itself (never cropped) */
+  .hero-slide-poster { padding-top: var(--header-h); overflow: hidden; }
   .poster-img {
-    position: absolute;
-    top: 1rem;
-    left: 1rem;
-    width: calc(100% - 2rem);
-    height: calc(100% - 6.5rem);
-    object-fit: contain;
-    filter: drop-shadow(0 18px 40px rgb(0 0 0 / .45));
+    display: block;
+    width: 100%;
+    height: auto;
     transform: scale(1.03);
     transition: transform 6s ease-out;
   }
   .is-active .poster-img { transform: none; }
-  @media (min-width: 768px) {
-    .poster-img { top: 1.25rem; left: 2rem; width: calc(100% - 4rem); height: calc(100% - 6rem); }
-  }
 
   .hero-controls {
     position: absolute;
@@ -140,6 +122,12 @@ const posterAlt = 'Kyra Farms Grand Launch – Sunday 15 November 2026, 10 am on
     transform: translateX(-50%);
   }
   @media (min-width: 768px) { .hero-controls { bottom: 1.5rem; } }
+  /* On the poster: near the poster's bottom edge, but never below the first screen
+     (a full-width 16:9 poster plus the header is taller than a 16:9 screen) */
+  .hero-slider:has(.hero-slide-poster.is-active) .hero-controls {
+    top: min(calc(100% - 3.5rem), calc(100svh - 4.75rem));
+    bottom: auto;
+  }
   .hero-arrow {
     display: grid;
     place-items: center;
@@ -158,6 +146,14 @@ const posterAlt = 'Kyra Farms Grand Launch – Sunday 15 November 2026, 10 am on
     transition: width .3s var(--ease-out), background-color .3s;
   }
   .hero-dot[aria-current='true'] { width: 1.6rem; background: var(--brand-secondary); }
+  /* Phones swipe, so just two small dots: the poster is small there and the arrows would cover it */
+  @media (max-width: 767px) {
+    .hero-arrow { display: none; }
+    .hero-controls { gap: .4rem; padding: .4rem .55rem; }
+    .hero-dot { width: .45rem; height: .45rem; }
+    .hero-dot[aria-current='true'] { width: 1.1rem; }
+    .hero-slider:has(.hero-slide-poster.is-active) .hero-controls { top: calc(100% - 1.75rem); }
+  }
   .hero-arrow:focus-visible, .hero-dot:focus-visible { outline: 2px solid var(--brand-secondary); outline-offset: 2px; }
 
   @media (prefers-reduced-motion: reduce) {

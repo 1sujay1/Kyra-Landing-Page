@@ -29,11 +29,15 @@ export function initHeroSlider() {
   let timer = 0;
   let paused = false;
   let stopped = reducedMotion();
+  // The hero changes height between slides, so only rotate while it is mostly on screen:
+  // content further down the page never jumps while someone is reading it.
+  let onScreen = true;
+  new IntersectionObserver(([e]) => (onScreen = e.isIntersecting), { threshold: 0.5 }).observe(root);
   const restart = () => {
     clearInterval(timer);
     if (stopped) return;
     timer = window.setInterval(() => {
-      if (!paused && !document.hidden) show(current + 1);
+      if (!paused && onScreen && !document.hidden) show(current + 1);
     }, AUTOPLAY_MS);
   };
 
