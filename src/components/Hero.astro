@@ -3,7 +3,7 @@ import { Picture } from 'astro:assets';
 import LeadForm from './LeadForm.astro';
 import Icon from './Icon.astro';
 import { heroLocation, trust } from '../content/site';
-import hero from '../assets/images/hero.jpg'; // [REPLACE] real hero photo (≥1920px wide, landscape)
+import hero from '../assets/images/hero.jpg'; // Kyra Farms Grand Launch poster (1920×1080)
 ---
 <section id="home" aria-labelledby="hero-title" class="relative isolate flex min-h-[100svh] items-center overflow-hidden text-white">
   <div id="top-sentinel" class="absolute top-0 h-[600px] w-px" aria-hidden="true"></div>
@@ -24,6 +24,8 @@ import hero from '../assets/images/hero.jpg'; // [REPLACE] real hero photo (≥1
     />
     <!-- Dark green gradient for text contrast -->
     <div class="absolute inset-0 bg-[linear-gradient(100deg,rgb(11_33_20/.92)_0%,rgb(20_55_33/.78)_45%,rgb(20_55_33/.35)_100%)]"></div>
+    <!-- Phones/tablets: the headline spans the full width, so darken evenly over the poster's own text -->
+    <div class="absolute inset-0 bg-[rgb(11_33_20/.5)] lg:hidden"></div>
     <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[rgb(11_33_20/.7)] to-transparent"></div>
   </div>
 
