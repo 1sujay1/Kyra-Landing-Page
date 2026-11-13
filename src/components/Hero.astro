@@ -3,7 +3,7 @@ import { Picture } from 'astro:assets';
 import LeadForm from './LeadForm.astro';
 import Icon from './Icon.astro';
 import { heroLocation, trust } from '../content/site';
-import poster from '../assets/images/hero.jpg'; // Kyra Farms Grand Launch poster (1920×1080)
+import poster from '../assets/images/hero.jpg'; // Kyra Farms Grand Launch banner (1920×875)
 
 const posterAlt = 'Kyra Farms Grand Launch – Sunday 15 November 2026, 10 am onwards, Nadupuni, Pollachi–Palakkad border';
 ---
@@ -123,7 +123,7 @@ const posterAlt = 'Kyra Farms Grand Launch – Sunday 15 November 2026, 10 am on
   }
   @media (min-width: 768px) { .hero-controls { bottom: 1.5rem; } }
   /* On the poster: near the poster's bottom edge, but never below the first screen
-     (a full-width 16:9 poster plus the header is taller than a 16:9 screen) */
+     (on short screens a full-width poster plus the header is taller than the screen) */
   .hero-slider:has(.hero-slide-poster.is-active) .hero-controls {
     top: min(calc(100% - 3.5rem), calc(100svh - 4.75rem));
     bottom: auto;
