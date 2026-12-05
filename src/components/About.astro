@@ -9,17 +9,17 @@ const aboutChecks = [
   'Authority approved residential layouts',
   'Resort and leisure-oriented developments',
 ];
-import about1 from '../assets/images/about-1.jpg'; // [REPLACE]
-import about2 from '../assets/images/about-2.jpg'; // [REPLACE]
+import about1 from '../assets/images/about-main.webp';
+import about2 from '../assets/images/about-sign.webp';
 ---
 <section id="about" aria-labelledby="about-title" class="py-20 sm:py-28">
   <div class="container-x grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
     <!-- Overlapping collage -->
     <div class="reveal relative mx-auto w-full max-w-lg pb-16 pr-10 sm:pr-16 lg:mx-0">
-      <Picture src={about1} formats={['avif', 'webp']} widths={[400, 640, 900]} sizes="(min-width: 1024px) 460px, 85vw"
-        quality={62} alt="Rows of coconut trees on Kyra farmland" class="media aspect-[4/5] w-full object-cover" pictureAttributes={{ class: 'block' }} />
-      <Picture src={about2} formats={['avif', 'webp']} widths={[320, 520]} sizes="(min-width: 1024px) 280px, 50vw"
-        quality={62} alt="Kyra team walking a family through a farm"
+      <Picture src={about1} formats={['avif', 'webp']} fallbackFormat="jpg" widths={[400, 640, 900]} sizes="(min-width: 1024px) 460px, 85vw"
+        quality={62} alt="Aerial view of a waterfall and stream among green hills" class="media aspect-[4/5] w-full object-cover" pictureAttributes={{ class: 'block' }} />
+      <Picture src={about2} formats={['avif', 'webp']} fallbackFormat="jpg" widths={[320, 520]} sizes="(min-width: 1024px) 280px, 50vw"
+        quality={62} alt="Kyra Group sign at our office"
         class="media aspect-[4/3] w-full object-cover"
         pictureAttributes={{ class: 'absolute bottom-0 right-0 block w-[58%] rounded-[20px] border-[6px] border-surface shadow-xl' }} />
       <div class="absolute top-6 -left-2 rounded-2xl bg-brand px-5 py-4 text-white shadow-lg sm:-left-6">

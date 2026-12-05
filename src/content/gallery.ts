@@ -1,6 +1,5 @@
 // Gallery items. To replace an image: drop a new file into src/assets/images/gallery/
 // and set `file` to its name (.jpg / .png / .webp). Astro converts it to AVIF/WebP at build time.
-// DUMMY — replace before launch
 
 export type GalleryCategory = 'land' | 'amenities' | 'visits' | 'events';
 
@@ -12,17 +11,24 @@ export const galleryFilters: { value: 'all' | GalleryCategory; label: string }[]
   { value: 'events', label: 'Events' },
 ];
 
+// Order is the "All" view: categories mixed so the first screen shows a bit of everything.
 export const gallery: { file: string; alt: string; caption: string; category: GalleryCategory }[] = [
-  { file: 'g1.jpg', alt: 'Farmland view with hills in the background', caption: 'Morning view towards the Western Ghats', category: 'land' },
-  { file: 'g2.jpg', alt: 'Coconut grove along the farm boundary', caption: 'Coconut grove on the eastern side', category: 'land' },
-  { file: 'g3.jpg', alt: 'Entrance gate with fencing', caption: 'Gated entrance with fencing', category: 'amenities' },
-  { file: 'g4.jpg', alt: 'Family walking through the farm during a visit', caption: 'Weekend farm visit', category: 'visits' },
-  { file: 'g5.jpg', alt: 'Borewell and water storage on the farm', caption: 'Borewell and storage', category: 'amenities' },
-  { file: 'g6.jpg', alt: 'Customers at the farm registration ceremony', caption: 'Registration day celebration', category: 'events' },
-  { file: 'g7.jpg', alt: 'Internal road leading through the farmland', caption: 'Internal approach road', category: 'amenities' },
-  { file: 'g8.jpg', alt: 'Wide open farmland under a clear sky', caption: 'Open farmland ready for planting', category: 'land' },
-  { file: 'g9.jpg', alt: 'Team explaining documents to visitors', caption: 'Document walkthrough with our team', category: 'visits' },
-  { file: 'g10.jpg', alt: 'Sapling planting event with customers', caption: 'Sapling planting drive', category: 'events' },
-  { file: 'g11.jpg', alt: 'Sunset over the farmland', caption: 'Golden hour at the farm', category: 'land' },
-  { file: 'g12.jpg', alt: 'Visitors having lunch at the farm', caption: 'Lunch after the farm tour', category: 'visits' },
+  { file: 'land-aerial-layout.webp', alt: 'Aerial view of the laid-out farms and internal roads', caption: 'Aerial view of the farm layout', category: 'land' },
+  { file: 'launch-2.webp', alt: 'Unveiling the Kyra Farms (Nadupuni) board at the launch', caption: 'Kyra Farms (Nadupuni) unveiled', category: 'events' },
+  { file: 'visit-1.webp', alt: 'Kyra team showing a family around the farms', caption: 'Walking the farms with our team', category: 'visits' },
+  { file: 'amenity-drip-irrigation.webp', alt: 'Drip irrigation line watering a young plant', caption: 'Drip irrigation', category: 'amenities' },
+  { file: 'launch-1.webp', alt: 'Lighting the traditional lamp at the Kyra Farms launch', caption: 'Lamp lighting at the launch', category: 'events' },
+  { file: 'visit-3.webp', alt: 'Visitors talking with the Kyra team at the farm', caption: 'Questions answered on site', category: 'visits' },
+  { file: 'phase-1-layout.jpg', alt: 'Phase 1 layout plan of Kyra Farms with booked farms marked', caption: 'Phase 1 layout – booked farms marked', category: 'land' },
+  { file: 'amenity-cctv.webp', alt: 'CCTV camera on a solar-powered pole', caption: 'CCTV surveillance', category: 'amenities' },
+  { file: 'visit-4.webp', alt: 'Kyra team members in uniform with visitors', caption: 'Our team on a farm visit', category: 'visits' },
+  { file: 'launch-3.webp', alt: 'The Kyra team giving a thumbs up at the launch', caption: 'Our team at the launch', category: 'events' },
+  { file: 'amenity-solar-light.webp', alt: 'Solar-powered street light', caption: 'Solar street lights', category: 'amenities' },
+  { file: 'visit-2.webp', alt: 'Visitors walking along a farm road with a Kyra team member', caption: 'Checking the farm roads', category: 'visits' },
+  { file: 'launch-4.webp', alt: 'Decorated welcome hall with the Kyra Group logo', caption: 'Launch day welcome hall', category: 'events' },
+  { file: 'amenity-security-cabin.webp', alt: 'Security guard cabin at the farm', caption: 'Security cabin', category: 'amenities' },
+  { file: 'visit-6.webp', alt: 'Families exploring the farms among young trees', caption: 'Families exploring the farms', category: 'visits' },
+  { file: 'land-sapling-handover.webp', alt: 'Kyra team handing a sapling to an elderly couple on their farm', caption: 'Sapling handover on the farm', category: 'land' },
+  { file: 'launch-5.webp', alt: 'Farm fun zone with decorations at the launch', caption: 'Farm fun zone for families', category: 'events' },
+  { file: 'visit-5.webp', alt: 'Visitors walking a farm road on a weekend visit', caption: 'Weekend farm visit', category: 'visits' },
 ];

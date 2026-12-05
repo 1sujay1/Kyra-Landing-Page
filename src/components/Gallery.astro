@@ -40,7 +40,7 @@ const items = await Promise.all(
             data-category={g.category} data-full={g.full} data-alt={g.alt} data-caption={g.caption} data-cursor="View"
             aria-label={`Open photo: ${g.caption}`}>
             <figure>
-              <Picture src={g.img} formats={['avif', 'webp']} widths={[400, 600, 800]}
+              <Picture src={g.img} formats={['avif', 'webp']} fallbackFormat="jpg" widths={[400, 600, 800]}
                 sizes="(min-width: 1024px) 380px, (min-width: 560px) 48vw, 92vw" quality={60} alt={g.alt}
                 loading="lazy" class="h-auto w-full" pictureAttributes={{ class: 'block' }} />
               <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-4 pt-10 pb-3 text-sm font-semibold text-white">

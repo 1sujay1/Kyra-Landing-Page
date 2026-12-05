@@ -1,11 +1,9 @@
 // YouTube videos. Paste the ID from the URL: https://www.youtube.com/watch?v=THIS_PART
 // While an ID starts with "REPLACE", a local placeholder thumbnail is shown and the
 // play button is disabled. The first item is the featured video.
-// DUMMY — replace before launch
 
 export const videos = [
-  { youtubeId: 'REPLACE_ID_1', title: 'Project walkthrough' },
-  { youtubeId: 'REPLACE_ID_2', title: 'Customer farm visit' },
-  { youtubeId: 'REPLACE_ID_3', title: 'Drone view of the land' },
-  { youtubeId: 'REPLACE_ID_4', title: 'Registration day' },
+  { youtubeId: 'Hb_ehT8yuYQ', title: 'A glimpse of 54 acres of premium farmland' },
+  { youtubeId: 'v8BsVr_vejM', title: 'Drone view of the farm' },
+  { youtubeId: '7Meq7l2uRv8', title: 'Kyra Group logo reveal' },
 ];
