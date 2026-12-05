@@ -4,11 +4,12 @@ import LeadForm from './LeadForm.astro';
 import Icon from './Icon.astro';
 import { heroLocation, trust } from '../content/site';
 import poster from '../assets/images/hero.jpg'; // Kyra Farms Grand Launch banner (1920×875)
+import heroBg from '../assets/images/hero-bg.webp'; // aerial view of the farmland (behind slide 1)
 
 const posterAlt = 'Kyra Farms Grand Launch – Sunday 15 November 2026, 10 am onwards, Nadupuni, Pollachi–Palakkad border';
 ---
 <!--
-  Two-slide hero. Slide 1: headline, location, CTAs and form on a plain background.
+  Two-slide hero. Slide 1: headline, location, CTAs and form over the farmland aerial (darkened).
   Slide 2: the launch poster, full width with no text over it. Slide 2 is active by default.
   The hero takes the height of the slide on show.
   Behaviour lives in scripts/hero-slider.ts.
@@ -17,9 +18,12 @@ const posterAlt = 'Kyra Farms Grand Launch – Sunday 15 November 2026, 10 am on
   <div id="top-sentinel" class="absolute top-0 h-[600px] w-px" aria-hidden="true"></div>
 
   <div class="hero-stack">
-    <!-- Slide 1: text on a plain background -->
+    <!-- Slide 1: text over the farmland aerial, darkened for contrast -->
     <div class="hero-slide hero-slide-text" role="group" aria-roledescription="slide" aria-label="1 of 2" data-hero-slide inert aria-hidden="true">
-      <div class="container-x grid items-center gap-10 pt-[calc(var(--header-h)+2.5rem)] pb-24 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:pb-24">
+      <Picture src={heroBg} formats={['avif', 'webp']} fallbackFormat="jpg" widths={[640, 960, 1280]} sizes="100vw" quality={62}
+        alt="" loading="eager" decoding="async" class="hero-text-bg kenburns" pictureAttributes={{ class: 'contents' }} />
+      <div class="hero-text-overlay" aria-hidden="true"></div>
+      <div class="container-x relative grid items-center gap-10 pt-[calc(var(--header-h)+2.5rem)] pb-24 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:pb-24">
         <div class="hero-rise on-dark max-w-2xl">
           <h1 id="hero-title" class="mb-6 grid gap-2.5">
             <span class="font-sans text-[clamp(1.05rem,1.5vw,1.3rem)] leading-snug font-semibold tracking-[0.01em] text-gold">
@@ -93,7 +97,19 @@ const posterAlt = 'Kyra Farms Grand Launch – Sunday 15 November 2026, 10 am on
     display: flex;
     align-items: center;
     min-height: 100svh;
+    overflow: hidden;
     background: linear-gradient(135deg, #0d2617 0%, #163f27 60%, #1b4d2e 100%);
+  }
+  .hero-text-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* Dark green over the photo: heavier on the left where the headline sits, lighter behind the form */
+  .hero-text-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, rgb(11 33 20 / .92) 0%, rgb(20 55 33 / .78) 45%, rgb(20 55 33 / .4) 100%);
+  }
+  /* Phones/tablets: the headline spans the full width, so darken evenly */
+  @media (max-width: 1023px) {
+    .hero-text-overlay { background: linear-gradient(180deg, rgb(11 33 20 / .72) 0%, rgb(11 33 20 / .84) 100%); }
   }
 
   /* Poster: below the header, full width, height from the image itself (never cropped) */
