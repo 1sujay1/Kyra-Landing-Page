@@ -102,6 +102,7 @@ export const nav = [
   { href: '#home', label: 'Home' },
   { href: '#about', label: 'About' },
   { href: '#highlights', label: 'Highlights' },
+  { href: '#layout', label: 'Layout' },
   { href: '#gallery', label: 'Gallery' },
   { href: '#videos', label: 'Videos' },
   { href: '#testimonials', label: 'Testimonials' },

@@ -1,0 +1,192 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { farms, layoutImage } from '../content/layout';
+import plan from '../assets/images/layout/phase-1.webp';
+
+const sold = farms.filter((f) => f.sold).length;
+const available = farms.length - sold;
+const totalCents = farms.reduce((s, f) => s + f.cents, 0);
+const { width: W, height: H } = layoutImage;
+---
+<!--
+  Phase 1 layout: the landscape plan with every farm drawn over it as a clickable shape.
+  Desktop shows the details in the side panel, phones in a pop-up. Behaviour: scripts/layout.ts.
+-->
+<section id="layout" aria-labelledby="layout-title" class="layout-section py-20 text-white sm:py-28 on-dark">
+  <div class="container-x">
+    <div class="reveal mb-10 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+      <div>
+        <p class="eyebrow mb-3">Phase 1 layout</p>
+        <h2 id="layout-title" class="max-w-2xl">Choose your farm</h2>
+        <p class="mt-3 max-w-xl text-white/75">Tap any farm on the layout to see its size and availability.</p>
+      </div>
+      <ul class="flex flex-wrap gap-2 text-sm" aria-label="Legend">
+        <li class="legend-chip"><span class="legend-dot bg-[#38bdf8]"></span>Available <strong>{available}</strong></li>
+        <li class="legend-chip"><span class="legend-dot bg-[#dc2626]"></span>Sold out <strong>{sold}</strong></li>
+      </ul>
+    </div>
+
+    <div class="reveal grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+      <div class="min-w-0">
+        <!-- Neon frame: a light runs around the border continuously -->
+        <div class="layout-frame">
+          <div class="layout-scroll">
+            <div class="layout-map" style={`aspect-ratio: ${W} / ${H}`}>
+              <Picture src={plan} formats={['avif', 'webp']} fallbackFormat="jpg" widths={[800, 1200, 1600, 2340]}
+                sizes="(min-width: 1280px) 860px, (min-width: 1024px) 66vw, 760px" quality={70}
+                alt="Phase 1 layout plan of Kyra Farms with roads and 40 farms" loading="lazy" decoding="async"
+                class="layout-img" pictureAttributes={{ class: 'contents' }} />
+              <svg class="layout-svg" viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Farms in Phase 1">
+                {farms.map((f) => (
+                  <g class:list={['farm', { 'is-sold': f.sold }]} data-farm={f.id} data-cents={f.cents} data-sold={f.sold ? '1' : '0'}
+                    role="button" tabindex="0" aria-label={`Farm ${f.id}, ${f.cents} cents, ${f.sold ? 'sold out' : 'available'}`}>
+                    <polygon class="farm-shape" points={f.points.map((p) => p.join(',')).join(' ')} />
+                    <circle class="farm-badge" cx={f.label[0]} cy={f.label[1]} r="50" />
+                    <text class="farm-num" x={f.label[0]} y={f.label[1] + 13}>{f.id}</text>
+                  </g>
+                ))}
+              </svg>
+              <span class="layout-compass" aria-label="North is to the left">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                N
+              </span>
+            </div>
+          </div>
+        </div>
+        <p class="mt-3 text-sm text-white/60 lg:hidden">Swipe sideways to see all farms, then tap one for details.</p>
+      </div>
+
+      <!-- Desktop: details panel. Phones use the pop-up below. -->
+      <aside class="layout-panel hidden lg:block" aria-live="polite">
+        <div data-layout-summary>
+          <p class="eyebrow mb-2">Phase 1</p>
+          <h3 class="mb-5 text-3xl">{farms.length} farms</h3>
+          <dl class="farm-facts mb-6">
+            <div><dt>Available</dt><dd class="text-[#7dd3fc]">{available}</dd></div>
+            <div><dt>Sold out</dt><dd class="text-[#f87171]">{sold}</dd></div>
+            <div><dt>Total area</dt><dd>{totalCents.toLocaleString('en-IN', { maximumFractionDigits: 1 })} cents</dd></div>
+            <div><dt>Farm sizes</dt><dd>7 – 37.9 cents</dd></div>
+          </dl>
+          <p class="flex items-start gap-2 text-sm text-white/70"><Icon name="map-pin" size={18} class="mt-0.5 shrink-0 text-gold" />Tap a farm on the layout to see its details.</p>
+        </div>
+        <div data-layout-detail hidden></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- Phones: farm details pop-up -->
+<dialog id="farm-dialog" class="modal farm-dialog" aria-label="Farm details">
+  <div class="layout-panel" data-farm-dialog-body></div>
+</dialog>
+
+<!-- Filled in by scripts/layout.ts for the farm that was tapped -->
+<template id="farm-detail-tpl">
+  <div class="farm-detail">
+    <button type="button" class="farm-close" aria-label="Close farm details" data-farm-close data-close>
+      <Icon name="close" size={20} />
+    </button>
+    <p class="eyebrow mb-2">Phase 1</p>
+    <h3 class="mb-3 text-4xl">Farm <span data-f="id"></span></h3>
+    <p class="farm-status mb-6" data-f="status"></p>
+    <dl class="farm-facts mb-6">
+      <div><dt>Size</dt><dd><span data-f="cents"></span> cents</dd></div>
+      <div><dt>Approx. area</dt><dd><span data-f="sqft"></span> sq ft</dd></div>
+    </dl>
+    <button type="button" class="btn btn-gold w-full" data-open-lead data-intent="site_visit" data-track="layout" data-f="cta"></button>
+  </div>
+</template>
+
+<!-- Global on purpose: the plan <img> is rendered by <Picture>, and the panel is filled from a <template>. -->
+<style is:global>
+  .layout-section { background: radial-gradient(120% 80% at 50% 0%, #10301f 0%, #08180f 70%); }
+
+  .legend-chip { display: inline-flex; align-items: center; gap: .5rem; padding: .45rem .9rem; border-radius: 999px; background: rgb(255 255 255 / .07); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12); }
+  .legend-chip strong { font-weight: 700; color: #fff; }
+  .legend-dot { width: .7rem; height: .7rem; border-radius: 999px; }
+
+  /* Neon frame: a conic light spins behind a 3 px gap, so it runs around the border */
+  .layout-frame {
+    position: relative;
+    padding: 3px;
+    border-radius: 22px;
+    overflow: hidden;
+    isolation: isolate;
+    box-shadow: 0 0 0 1px rgb(56 189 248 / .35), 0 0 34px -6px rgb(56 189 248 / .7);
+    animation: neon-glow 3s ease-in-out infinite;
+  }
+  .layout-frame::before {
+    content: '';
+    position: absolute;
+    inset: -60%;
+    z-index: -1;
+    background: conic-gradient(from 0deg, transparent 0 30%, #0ea5e9 38%, #e0f7ff 42%, #0ea5e9 46%, transparent 54% 80%, #0ea5e9 88%, #e0f7ff 92%, #0ea5e9 96%, transparent 100%);
+    animation: neon-spin 5s linear infinite;
+  }
+  .layout-scroll { overflow-x: auto; border-radius: 19px; background: #061a12; overscroll-behavior-x: contain; }
+  .layout-map { position: relative; min-width: 760px; }
+  @media (min-width: 1024px) { .layout-map { min-width: 0; } }
+  .layout-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .layout-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .farm { cursor: pointer; outline: none; }
+  .farm-shape {
+    fill: rgb(56 189 248 / .1);
+    stroke: #38bdf8;
+    stroke-width: 5;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 6px rgb(56 189 248 / .85));
+    transition: fill .2s, stroke .2s, stroke-width .2s;
+  }
+  .farm.is-sold .farm-shape { fill: rgb(220 38 38 / .32); }
+  .farm:hover .farm-shape, .farm:focus-visible .farm-shape { fill: rgb(56 189 248 / .3); stroke: #e0f7ff; stroke-width: 8; }
+  .farm.is-sold:hover .farm-shape, .farm.is-sold:focus-visible .farm-shape { fill: rgb(220 38 38 / .48); }
+  .farm.is-selected .farm-shape { fill: rgb(197 160 89 / .38); stroke: #f5d48a; stroke-width: 10; filter: drop-shadow(0 0 10px rgb(245 212 138 / .9)); }
+  .farm-badge { fill: #0b2a3a; stroke: #fff; stroke-width: 4; transition: transform .2s; transform-box: fill-box; transform-origin: center; }
+  .farm.is-sold .farm-badge { fill: #dc2626; }
+  .farm:hover .farm-badge, .farm.is-selected .farm-badge { transform: scale(1.12); }
+  .farm-num { fill: #fff; font: 700 38px var(--font-sans); text-anchor: middle; pointer-events: none; }
+
+  .layout-compass {
+    position: absolute; top: .75rem; left: .75rem; display: inline-flex; align-items: center; gap: .3rem;
+    padding: .3rem .6rem; border-radius: 999px; font-size: .8rem; font-weight: 700;
+    background: rgb(0 0 0 / .55); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .25);
+  }
+
+  .layout-panel {
+    position: relative; padding: 1.75rem; border-radius: 20px; color: #fff;
+    background: linear-gradient(160deg, rgb(14 165 233 / .12), rgb(255 255 255 / .04));
+    box-shadow: inset 0 0 0 1px rgb(125 211 252 / .25);
+  }
+  @media (min-width: 1024px) { aside.layout-panel { position: sticky; top: calc(var(--header-h) + 1rem); } }
+  .farm-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .farm-facts dt { font-size: .8rem; color: rgb(255 255 255 / .6); }
+  .farm-facts dd { font-family: var(--font-display); font-size: 1.35rem; }
+  .farm-status { display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .85rem; border-radius: 999px; font-size: .9rem; font-weight: 700; }
+  .farm-status.is-available { background: rgb(56 189 248 / .18); color: #7dd3fc; box-shadow: inset 0 0 0 1px rgb(125 211 252 / .5); }
+  .farm-status.is-sold { background: rgb(220 38 38 / .2); color: #fca5a5; box-shadow: inset 0 0 0 1px rgb(248 113 113 / .55); }
+
+  /* Red round close button */
+  .farm-close {
+    position: absolute; top: .9rem; right: .9rem; z-index: 2; display: grid; place-items: center;
+    width: 2.5rem; height: 2.5rem; border-radius: 999px; background: #dc2626; color: #fff;
+    box-shadow: 0 6px 18px -6px rgb(220 38 38 / .8); transition: background-color .2s, transform .2s;
+  }
+  .farm-close:hover { background: #b91c1c; transform: rotate(90deg); }
+  .farm-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+  .farm-dialog .layout-panel { background: linear-gradient(160deg, #0d2e40, #0b2318); }
+
+  /* Pause the light while the section is off screen */
+  .layout-section.is-offscreen .layout-frame, .layout-section.is-offscreen .layout-frame::before { animation-play-state: paused; }
+  @keyframes neon-spin { to { transform: rotate(1turn); } }
+  @keyframes neon-glow {
+    0%, 100% { box-shadow: 0 0 0 1px rgb(56 189 248 / .35), 0 0 30px -8px rgb(56 189 248 / .6); }
+    50% { box-shadow: 0 0 0 1px rgb(125 211 252 / .6), 0 0 44px -4px rgb(56 189 248 / .9); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .layout-frame, .layout-frame::before { animation: none; }
+    .layout-frame::before { background: #0ea5e9; }
+  }
+</style>

@@ -14,7 +14,7 @@ import { nav, site } from '../content/site';
     </a>
 
     <nav aria-label="Main" class="hidden lg:block">
-      <ul class="flex items-center gap-5 xl:gap-7">
+      <ul class="flex items-center gap-2.5 xl:gap-7">
         {nav.map((l) => (
           <li><a class="nav-link" href={l.href} data-spy>{l.label}</a></li>
         ))}
@@ -30,7 +30,7 @@ import { nav, site } from '../content/site';
       >
         <Icon name="phone" size={19} />
       </a>
-      <button type="button" class="btn btn-gold hidden !min-h-11 !px-4 sm:inline-flex" data-open-lead data-intent="site_visit" data-track="header">
+      <button type="button" class="btn btn-gold hidden !min-h-11 !px-4 whitespace-nowrap sm:inline-flex" data-open-lead data-intent="site_visit" data-track="header">
         Plan farm visit
       </button>
       <button
