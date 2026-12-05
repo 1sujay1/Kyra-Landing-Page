@@ -11,7 +11,7 @@ const posterAlt = 'Kyra Farms Grand Launch – Sunday 15 November 2026, 10 am on
 <!--
   Two-slide hero. Slide 1: headline, location, CTAs and form over the farmland aerial (darkened).
   Slide 2: the launch poster, full width with no text over it. Slide 2 is active by default.
-  The hero takes the height of the slide on show.
+  Both slides are always the same height.
   Behaviour lives in scripts/hero-slider.ts.
 -->
 <section id="home" class="hero-slider relative isolate text-white" aria-roledescription="carousel" aria-label="Kyra Farms" data-hero-slider>
@@ -61,10 +61,12 @@ const posterAlt = 'Kyra Farms Grand Launch – Sunday 15 November 2026, 10 am on
       </div>
     </div>
 
-    <!-- Slide 2: the poster, full width at its own shape, no text over it (default) -->
+    <!-- Slide 2: the poster, full width and never cropped, centred over a blurred copy of itself (default) -->
     <div class="hero-slide hero-slide-poster is-active" role="group" aria-roledescription="slide" aria-label="2 of 2" data-hero-slide>
+      <Picture src={poster} formats={['avif', 'webp']} widths={[640, 960, 1280]} sizes="100vw" quality={40}
+        alt="" loading="eager" decoding="async" class="poster-backdrop" pictureAttributes={{ class: 'contents' }} />
       <Picture src={poster} formats={['avif', 'webp']} widths={[640, 960, 1280, 1920]} sizes="100vw" quality={70}
-        alt={posterAlt} loading="eager" fetchpriority="high" decoding="async" class="poster-img" pictureAttributes={{ class: 'block' }} />
+        alt={posterAlt} loading="eager" fetchpriority="high" decoding="async" class="poster-img" pictureAttributes={{ class: 'contents' }} />
     </div>
   </div>
 
@@ -79,19 +81,16 @@ const posterAlt = 'Kyra Farms Grand Launch – Sunday 15 November 2026, 10 am on
 <!-- Global on purpose: the poster <img> is rendered by <Picture>, which component-scoped CSS would not reach. -->
 <style is:global>
   .hero-slider { overflow: hidden; background: #0d2617; }
-  /* The active slide is in normal flow, so the hero is exactly as tall as the slide on show.
-     The other slide sits on top of it, faded out, and is clipped by the hero. */
-  .hero-stack { position: relative; }
+  /* Both slides share one grid cell, so they are always the same height (the taller one: the text slide) */
+  .hero-stack { display: grid; }
   .hero-slide {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
+    position: relative;
+    grid-area: 1 / 1;
     opacity: 0;
     visibility: hidden;
     transition: opacity .8s var(--ease-out), visibility 0s linear .8s;
   }
-  .hero-slide.is-active { position: relative; opacity: 1; visibility: visible; transition: opacity .8s var(--ease-out), visibility 0s; }
+  .hero-slide.is-active { opacity: 1; visibility: visible; transition: opacity .8s var(--ease-out), visibility 0s; }
 
   .hero-slide-text {
     display: flex;
@@ -112,12 +111,25 @@ const posterAlt = 'Kyra Farms Grand Launch – Sunday 15 November 2026, 10 am on
     .hero-text-overlay { background: linear-gradient(180deg, rgb(11 33 20 / .72) 0%, rgb(11 33 20 / .84) 100%); }
   }
 
-  /* Poster: below the header, full width, height from the image itself (never cropped) */
-  .hero-slide-poster { padding-top: var(--header-h); overflow: hidden; }
-  .poster-img {
-    display: block;
+  /* Poster: blurred, dimmed copy fills the slide; the poster itself spans the full width below
+     the header, centred vertically and never cropped (it only narrows on very wide, short screens) */
+  .hero-slide-poster { overflow: hidden; }
+  .poster-backdrop {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(28px) brightness(.55) saturate(1.1);
+    transform: scale(1.15);
+  }
+  .poster-img {
+    position: absolute;
+    top: var(--header-h);
+    left: 0;
+    width: 100%;
+    height: calc(100% - var(--header-h));
+    object-fit: contain;
     transform: scale(1.03);
     transition: transform 6s ease-out;
   }
@@ -138,12 +150,6 @@ const posterAlt = 'Kyra Farms Grand Launch – Sunday 15 November 2026, 10 am on
     transform: translateX(-50%);
   }
   @media (min-width: 768px) { .hero-controls { bottom: 1.5rem; } }
-  /* On the poster: near the poster's bottom edge, but never below the first screen
-     (on short screens a full-width poster plus the header is taller than the screen) */
-  .hero-slider:has(.hero-slide-poster.is-active) .hero-controls {
-    top: min(calc(100% - 3.5rem), calc(100svh - 4.75rem));
-    bottom: auto;
-  }
   .hero-arrow {
     display: grid;
     place-items: center;
@@ -167,9 +173,7 @@ const posterAlt = 'Kyra Farms Grand Launch – Sunday 15 November 2026, 10 am on
     .hero-arrow { display: none; }
     .hero-controls { gap: .4rem; padding: .4rem .55rem; }
     .hero-dot { width: .45rem; height: .45rem; }
-    .hero-dot[aria-current='true'] { width: 1.1rem; }
-    .hero-slider:has(.hero-slide-poster.is-active) .hero-controls { top: calc(100% - 1.75rem); }
-  }
+    .hero-dot[aria-current='true'] { width: 1.1rem; }  }
   .hero-arrow:focus-visible, .hero-dot:focus-visible { outline: 2px solid var(--brand-secondary); outline-offset: 2px; }
 
   @media (prefers-reduced-motion: reduce) {
