@@ -6,7 +6,6 @@ import { initTracking } from './tracking';
 import { initAnalytics } from './analytics';
 import { initConsentUI } from './consent-ui';
 import { initHeader } from './header';
-import { initHeroSlider } from './hero-slider';
 import { initLeadForms } from './lead-form';
 import { initPopup } from './popup';
 import { initReveal, initCounters } from './reveal';
@@ -23,7 +22,7 @@ const safe = (fn: () => void) => {
 };
 
 // Critical UI first
-[initHeader, initHeroSlider, initLeadForms, initPopup, initLegal, initConsentUI, initFloating, initReveal, initVisitorTracking].forEach(safe);
+[initHeader, initLeadForms, initPopup, initLegal, initConsentUI, initFloating, initReveal, initVisitorTracking].forEach(safe);
 // Then everything below the fold and measurement
 [initCounters, initGallery, initVideos, initCarousel, initMap, initTracking, initAnalytics].forEach(safe);
 onIdle(() => safe(initCursor));

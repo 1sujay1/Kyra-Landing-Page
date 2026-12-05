@@ -3,180 +3,67 @@ import { Picture } from 'astro:assets';
 import LeadForm from './LeadForm.astro';
 import Icon from './Icon.astro';
 import { heroLocation, trust } from '../content/site';
-import poster from '../assets/images/hero.jpg'; // Kyra Farms Grand Launch banner (1920×875)
-import heroBg from '../assets/images/hero-bg.webp'; // aerial view of the farmland (behind slide 1)
-
-const posterAlt = 'Kyra Farms Grand Launch – Sunday 15 November 2026, 10 am onwards, Nadupuni, Pollachi–Palakkad border';
+import heroBg from '../assets/images/hero-bg.webp'; // aerial view of the farmland
 ---
-<!--
-  Two-slide hero. Slide 1: headline, location, CTAs and form over the farmland aerial (darkened).
-  Slide 2: the launch poster, full width with no text over it. Slide 2 is active by default.
-  Both slides are always the same height.
-  Behaviour lives in scripts/hero-slider.ts.
--->
-<section id="home" class="hero-slider relative isolate text-white" aria-roledescription="carousel" aria-label="Kyra Farms" data-hero-slider>
+<!-- Hero: headline, location, CTAs and form over the farmland aerial (darkened for contrast). -->
+<section id="home" aria-labelledby="hero-title" class="hero relative isolate flex min-h-[100svh] items-center overflow-hidden text-white">
   <div id="top-sentinel" class="absolute top-0 h-[600px] w-px" aria-hidden="true"></div>
 
-  <div class="hero-stack">
-    <!-- Slide 1: text over the farmland aerial, darkened for contrast -->
-    <div class="hero-slide hero-slide-text" role="group" aria-roledescription="slide" aria-label="1 of 2" data-hero-slide inert aria-hidden="true">
-      <Picture src={heroBg} formats={['avif', 'webp']} fallbackFormat="jpg" widths={[640, 960, 1280]} sizes="100vw" quality={62}
-        alt="" loading="eager" decoding="async" class="hero-text-bg kenburns" pictureAttributes={{ class: 'contents' }} />
-      <div class="hero-text-overlay" aria-hidden="true"></div>
-      <div class="container-x relative grid items-center gap-10 pt-[calc(var(--header-h)+2.5rem)] pb-24 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:pb-24">
-        <div class="hero-rise on-dark max-w-2xl">
-          <h1 id="hero-title" class="mb-6 grid gap-2.5">
-            <span class="font-sans text-[clamp(1.05rem,1.5vw,1.3rem)] leading-snug font-semibold tracking-[0.01em] text-gold">
-              Own a piece of nature farm, close to Coimbatore
-            </span>
-            <span class="tamil text-[clamp(1.85rem,4.4vw,3.5rem)] leading-[1.3] text-white" lang="ta">
-              கோவைக்கு அருகில் உங்கள் சொந்த பண்ணை நிலம்
-            </span>
-          </h1>
-          <ul class="mb-8 grid gap-2 text-[clamp(0.98rem,1.2vw,1.08rem)] text-white/90" aria-label="Location">
-            {heroLocation.map((l) => (
-              <li class="flex items-start gap-2.5"><Icon name="map-pin" size={18} class="mt-0.5 shrink-0 text-gold" />{l}</li>
-            ))}
-          </ul>
-          <div class="flex flex-col gap-3 xs:flex-row">
-            <button type="button" class="btn btn-gold text-[1.05rem]" data-open-lead data-intent="site_visit" data-track="hero">
-              Plan your farm visit <Icon name="arrow-right" size={18} />
-            </button>
-            <button type="button" class="btn btn-ghost-light text-[1.05rem]" data-open-lead data-intent="price" data-track="hero">
-              Get price details
-            </button>
-          </div>
-          <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-white/20 pt-5 text-[0.95rem] text-white/85">
-            <p>A new vision, backed by <strong class="font-bold text-white">{trust.years}</strong> of experience</p>
-            <p class="rounded-full border border-gold/55 bg-gold/15 px-3.5 py-1"><strong class="font-bold text-white">{trust.customers}</strong> happy customers</p>
-          </div>
-        </div>
+  <Picture src={heroBg} formats={['avif', 'webp']} fallbackFormat="jpg" widths={[640, 960, 1280]} sizes="100vw" quality={62}
+    alt="" loading="eager" fetchpriority="high" decoding="async" class="hero-bg kenburns" pictureAttributes={{ class: 'contents' }} />
+  <div class="hero-overlay" aria-hidden="true"></div>
 
-        <!-- Desktop: inline short lead form. Mobile uses the popup instead. -->
-        <div class="card hidden p-7 text-ink lg:block xl:p-8" style="animation: rise .9s .35s var(--ease-out) both">
-          <h2 class="mb-1 !text-[1.75rem]">Plan your farm visit</h2>
-          <p class="mb-5 text-[0.95rem] text-ink-muted">Complimentary pick-up from our office. Our team will connect with you shortly.</p>
-          <LeadForm id="hero" dense />
-        </div>
+  <div class="container-x relative grid items-center gap-10 pt-[calc(var(--header-h)+2.5rem)] pb-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:pb-20">
+    <div class="hero-rise on-dark max-w-2xl">
+      <h1 id="hero-title" class="mb-6 grid gap-2.5">
+        <span class="font-sans text-[clamp(1.05rem,1.5vw,1.3rem)] leading-snug font-semibold tracking-[0.01em] text-gold">
+          Own a piece of nature farm, close to Coimbatore
+        </span>
+        <span class="tamil text-[clamp(1.85rem,4.4vw,3.5rem)] leading-[1.3] text-white" lang="ta">
+          கோவைக்கு அருகில் உங்கள் சொந்த பண்ணை நிலம்
+        </span>
+      </h1>
+      <ul class="mb-8 grid gap-2 text-[clamp(0.98rem,1.2vw,1.08rem)] text-white/90" aria-label="Location">
+        {heroLocation.map((l) => (
+          <li class="flex items-start gap-2.5"><Icon name="map-pin" size={18} class="mt-0.5 shrink-0 text-gold" />{l}</li>
+        ))}
+      </ul>
+      <div class="flex flex-col gap-3 xs:flex-row">
+        <button type="button" class="btn btn-gold text-[1.05rem]" data-open-lead data-intent="site_visit" data-track="hero">
+          Plan your farm visit <Icon name="arrow-right" size={18} />
+        </button>
+        <button type="button" class="btn btn-ghost-light text-[1.05rem]" data-open-lead data-intent="price" data-track="hero">
+          Get price details
+        </button>
+      </div>
+      <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-white/20 pt-5 text-[0.95rem] text-white/85">
+        <p>A new vision, backed by <strong class="font-bold text-white">{trust.years}</strong> of experience</p>
+        <p class="rounded-full border border-gold/55 bg-gold/15 px-3.5 py-1"><strong class="font-bold text-white">{trust.customers}</strong> happy customers</p>
       </div>
     </div>
 
-    <!-- Slide 2: the poster, full width and never cropped, centred over a blurred copy of itself (default) -->
-    <div class="hero-slide hero-slide-poster is-active" role="group" aria-roledescription="slide" aria-label="2 of 2" data-hero-slide>
-      <Picture src={poster} formats={['avif', 'webp']} widths={[640, 960, 1280]} sizes="100vw" quality={40}
-        alt="" loading="eager" decoding="async" class="poster-backdrop" pictureAttributes={{ class: 'contents' }} />
-      <Picture src={poster} formats={['avif', 'webp']} widths={[640, 960, 1280, 1920]} sizes="100vw" quality={70}
-        alt={posterAlt} loading="eager" fetchpriority="high" decoding="async" class="poster-img" pictureAttributes={{ class: 'contents' }} />
+    <!-- Desktop: inline short lead form. Mobile uses the popup instead. -->
+    <div class="card hidden p-7 text-ink lg:block xl:p-8" style="animation: rise .9s .35s var(--ease-out) both">
+      <h2 class="mb-1 !text-[1.75rem]">Plan your farm visit</h2>
+      <p class="mb-5 text-[0.95rem] text-ink-muted">Complimentary pick-up from our office. Our team will connect with you shortly.</p>
+      <LeadForm id="hero" dense />
     </div>
-  </div>
-
-  <div class="hero-controls" role="group" aria-label="Choose slide">
-    <button type="button" class="hero-arrow" aria-label="Previous slide" data-hero-prev><Icon name="arrow-right" size={18} class="rotate-180" /></button>
-    <button type="button" class="hero-dot" aria-label="Slide 1: Plan your farm visit" aria-current="false" data-hero-dot></button>
-    <button type="button" class="hero-dot" aria-label="Slide 2: Grand Launch poster" aria-current="true" data-hero-dot></button>
-    <button type="button" class="hero-arrow" aria-label="Next slide" data-hero-next><Icon name="arrow-right" size={18} /></button>
   </div>
 </section>
 
-<!-- Global on purpose: the poster <img> is rendered by <Picture>, which component-scoped CSS would not reach. -->
+<!-- Global on purpose: the background <img> is rendered by <Picture>, which component-scoped CSS would not reach. -->
 <style is:global>
-  .hero-slider { overflow: hidden; background: #0d2617; }
-  /* Both slides share one grid cell, so they are always the same height (the taller one: the text slide) */
-  .hero-stack { display: grid; }
-  .hero-slide {
-    position: relative;
-    grid-area: 1 / 1;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity .8s var(--ease-out), visibility 0s linear .8s;
-  }
-  .hero-slide.is-active { opacity: 1; visibility: visible; transition: opacity .8s var(--ease-out), visibility 0s; }
-
-  .hero-slide-text {
-    display: flex;
-    align-items: center;
-    min-height: 100svh;
-    overflow: hidden;
-    background: linear-gradient(135deg, #0d2617 0%, #163f27 60%, #1b4d2e 100%);
-  }
-  .hero-text-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero { background: linear-gradient(135deg, #0d2617 0%, #163f27 60%, #1b4d2e 100%); }
+  .hero-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
   /* Dark green over the photo: heavier on the left where the headline sits, lighter behind the form */
-  .hero-text-overlay {
+  .hero-overlay {
     position: absolute;
     inset: 0;
+    z-index: -1;
     background: linear-gradient(100deg, rgb(11 33 20 / .92) 0%, rgb(20 55 33 / .78) 45%, rgb(20 55 33 / .4) 100%);
   }
   /* Phones/tablets: the headline spans the full width, so darken evenly */
   @media (max-width: 1023px) {
-    .hero-text-overlay { background: linear-gradient(180deg, rgb(11 33 20 / .72) 0%, rgb(11 33 20 / .84) 100%); }
-  }
-
-  /* Poster: blurred, dimmed copy fills the slide; the poster itself spans the full width below
-     the header, centred vertically and never cropped (it only narrows on very wide, short screens) */
-  .hero-slide-poster { overflow: hidden; }
-  .poster-backdrop {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: blur(28px) brightness(.55) saturate(1.1);
-    transform: scale(1.15);
-  }
-  .poster-img {
-    position: absolute;
-    top: var(--header-h);
-    left: 0;
-    width: 100%;
-    height: calc(100% - var(--header-h));
-    object-fit: contain;
-    transform: scale(1.03);
-    transition: transform 6s ease-out;
-  }
-  .is-active .poster-img { transform: none; }
-
-  .hero-controls {
-    position: absolute;
-    left: 50%;
-    bottom: calc(5.25rem + env(safe-area-inset-bottom));
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    gap: .5rem;
-    padding: .35rem;
-    border-radius: 999px;
-    background: rgb(0 0 0 / .32);
-    backdrop-filter: blur(8px);
-    transform: translateX(-50%);
-  }
-  @media (min-width: 768px) { .hero-controls { bottom: 1.5rem; } }
-  .hero-arrow {
-    display: grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 999px;
-    color: #fff;
-    transition: background-color .2s;
-  }
-  .hero-arrow:hover { background: rgb(255 255 255 / .16); }
-  .hero-dot {
-    width: .6rem;
-    height: .6rem;
-    border-radius: 999px;
-    background: rgb(255 255 255 / .45);
-    transition: width .3s var(--ease-out), background-color .3s;
-  }
-  .hero-dot[aria-current='true'] { width: 1.6rem; background: var(--brand-secondary); }
-  /* Phones swipe, so just two small dots: the poster is small there and the arrows would cover it */
-  @media (max-width: 767px) {
-    .hero-arrow { display: none; }
-    .hero-controls { gap: .4rem; padding: .4rem .55rem; }
-    .hero-dot { width: .45rem; height: .45rem; }
-    .hero-dot[aria-current='true'] { width: 1.1rem; }  }
-  .hero-arrow:focus-visible, .hero-dot:focus-visible { outline: 2px solid var(--brand-secondary); outline-offset: 2px; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-slide, .hero-slide.is-active, .poster-img { transition: none; }
+    .hero-overlay { background: linear-gradient(180deg, rgb(11 33 20 / .72) 0%, rgb(11 33 20 / .84) 100%); }
   }
 </style>
