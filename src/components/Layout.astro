@@ -111,7 +111,10 @@ const { width: W, height: H } = layoutImage;
     position: relative;
     padding: 3px;
     border-radius: 22px;
+    /* clip, not hidden: the oversized spinning light must never make the frame scrollable
+       (focusing a farm near the edge would otherwise scroll the map inside the frame) */
     overflow: hidden;
+    overflow: clip;
     isolation: isolate;
     box-shadow: 0 0 0 1px rgb(56 189 248 / .35), 0 0 34px -6px rgb(56 189 248 / .7);
     animation: neon-glow 3s ease-in-out infinite;
