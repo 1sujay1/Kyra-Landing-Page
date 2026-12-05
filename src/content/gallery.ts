@@ -19,7 +19,6 @@ export const gallery: { file: string; alt: string; caption: string; category: Ga
   { file: 'amenity-drip-irrigation.webp', alt: 'Drip irrigation line watering a young plant', caption: 'Drip irrigation', category: 'amenities' },
   { file: 'launch-1.webp', alt: 'Lighting the traditional lamp at the Kyra Farms launch', caption: 'Lamp lighting at the launch', category: 'events' },
   { file: 'visit-3.webp', alt: 'Visitors talking with the Kyra team at the farm', caption: 'Questions answered on site', category: 'visits' },
-  { file: 'phase-1-layout.jpg', alt: 'Phase 1 layout plan of Kyra Farms with booked farms marked', caption: 'Phase 1 layout – booked farms marked', category: 'land' },
   { file: 'amenity-cctv.webp', alt: 'CCTV camera on a solar-powered pole', caption: 'CCTV surveillance', category: 'amenities' },
   { file: 'visit-4.webp', alt: 'Kyra team members in uniform with visitors', caption: 'Our team on a farm visit', category: 'visits' },
   { file: 'launch-3.webp', alt: 'The Kyra team giving a thumbs up at the launch', caption: 'Our team at the launch', category: 'events' },
